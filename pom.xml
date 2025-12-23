@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ================================================================== -->
+    <!-- INFORMAZIONI PROGETTO                                              -->
+    <!-- ================================================================== -->
+    <groupId>it.its</groupId>
+    <artifactId>studenti-app</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Sistema Gestione Studenti</name>
+    <description>
+        Applicazione Java per la gestione di studenti implementata con architettura a 4 livelli.
+        Progetto didattico per ITS.
+    </description>
+
+    <!-- ================================================================== -->
+    <!-- PROPRIETÀ                                                          -->
+    <!-- ================================================================== -->
+    <properties>
+        <!-- Versione Java -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+
+        <!-- Encoding dei file sorgente -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- Versioni delle dipendenze -->
+        <sqlite.jdbc.version>3.44.1.0</sqlite.jdbc.version>
+
+        <!-- Classe principale per l'esecuzione -->
+        <main.class>Main</main.class>
+    </properties>
+
+    <!-- ================================================================== -->
+    <!-- DIPENDENZE                                                         -->
+    <!-- ================================================================== -->
+    <dependencies>
+        <!--
+            SQLite JDBC Driver
+            Permette la connessione al database SQLite da Java.
+            https://github.com/xerial/sqlite-jdbc
+        -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>${sqlite.jdbc.version}</version>
+        </dependency>
+    </dependencies>
+
+    <!-- ================================================================== -->
+    <!-- CONFIGURAZIONE BUILD                                               -->
+    <!-- ================================================================== -->
+    <build>
+        <!-- Directory dei sorgenti -->
+        <sourceDirectory>src</sourceDirectory>
+
+        <!-- Directory delle risorse -->
+        <resources>
+            <resource>
+                <directory>src/resources</directory>
+            </resource>
+        </resources>
+
+        <plugins>
+            <!--
+                Maven Compiler Plugin
+                Configura la compilazione Java
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+
+            <!--
+                Maven JAR Plugin
+                Configura la creazione del JAR con la classe main
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>${main.class}</mainClass>
+                            <addClasspath>true</addClasspath>
+                            <classpathPrefix>lib/</classpathPrefix>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+
+            <!--
+                Maven Dependency Plugin
+                Copia le dipendenze nella cartella lib/
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!--
+                Exec Maven Plugin
+                Permette di eseguire l'applicazione con: mvn exec:java
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.1</version>
+                <configuration>
+                    <mainClass>${main.class}</mainClass>
+                </configuration>
+            </plugin>
+
+            <!--
+                Maven Shade Plugin
+                Crea un JAR "fat" con tutte le dipendenze incluse
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>${main.class}</mainClass>
+                                </transformer>
+                            </transformers>
+                            <shadedArtifactAttached>true</shadedArtifactAttached>
+                            <shadedClassifierName>with-dependencies</shadedClassifierName>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,142 @@
+# ============================================================================
+# .gitignore - Sistema Gestione Studenti
+# ============================================================================
+
+# ============================================================================
+# FILE COMPILATI JAVA
+# ============================================================================
+# File .class generati dalla compilazione
+*.class
+
+# Directory di output della compilazione
+/out/
+/bin/
+/build/
+/target/
+
+# ============================================================================
+# DATABASE
+# ============================================================================
+# File database SQLite (contiene dati locali)
+*.db
+studenti.db
+
+# ============================================================================
+# LOG
+# ============================================================================
+# File di log dell'applicazione
+*.log
+app.log
+
+# ============================================================================
+# IDE - IntelliJ IDEA
+# ============================================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ============================================================================
+# IDE - Eclipse
+# ============================================================================
+.settings/
+.project
+.classpath
+.metadata/
+bin/
+
+# ============================================================================
+# IDE - NetBeans
+# ============================================================================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ============================================================================
+# IDE - VS Code
+# ============================================================================
+.vscode/
+*.code-workspace
+
+# ============================================================================
+# BUILD TOOLS
+# ============================================================================
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle/
+build/
+gradle-app.setting
+!gradle-wrapper.jar
+.gradletasknamecache
+
+# ============================================================================
+# SISTEMA OPERATIVO
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================================================
+# FILE TEMPORANEI
+# ============================================================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ============================================================================
+# FILE DI BACKUP
+# ============================================================================
+*.bak
+*.backup
+*.orig
+
+# ============================================================================
+# DIPENDENZE (se non si usa un build tool)
+# ============================================================================
+# Decommenta se non vuoi includere le librerie nel repository
+# /lib/
+
+# ============================================================================
+# NOTE
+# ============================================================================
+# Il file schema.sql NON viene ignorato perché fa parte del codice sorgente
+# Le librerie nella cartella /lib/ potrebbero essere incluse o escluse
+# a seconda delle preferenze del progetto
